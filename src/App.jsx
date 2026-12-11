@@ -543,7 +543,7 @@ const Hero = () => (
 
         <h1 className="hero-h1">
           3<sup>rd</sup> International Conference on<br />
-          <em>Intelligent Systems</em> &amp; Security
+          Intelligent Systems &amp; Security
         </h1>
 
         <div className="hero-badge">ICISS 2027</div>
@@ -556,63 +556,14 @@ const Hero = () => (
 
         <div className="hero-cta-row">
           <a href={REGISTRATION_URL} target="_blank" rel="noopener noreferrer"
-            className="btn-secondary" style={{ flexDirection: 'column', gap: '0.25rem', textAlign: 'center' }}>
+            className="btn-primary hero-register">
             Register Now
-            <span style={{ display: 'block', fontSize: '0.75rem', fontWeight: 400, lineHeight: 1.4 }}>(For Non-Author Attendee)</span>
+            <span>(For Non-Author Attendee)</span>
           </a>
-        </div>
-        <div className="hero-partners">
-          <section className="hero-partner-group" aria-labelledby="technical-sponsor">
-            <h2 id="technical-sponsor" className="hero-partner-heading">
-              Technically Co-Sponsored by
-            </h2>
-
-            <div className="hero-partner-list">
-              <div className="hero-partner">
-                <div className="hero-partner-logo">
-                  <img src="/cdac-logo.jpg" alt="C-DAC logo" />
-                </div>
-                <p>C-DAC Kolkata</p>
-              </div>
-            </div>
-          </section>
-
-          <section className="hero-partner-group" aria-labelledby="supported-by">
-            <h2 id="supported-by" className="hero-partner-heading">
-              Supported by
-            </h2>
-
-            <div className="hero-partner-list">
-              <div className="hero-partner">
-                <div className="hero-partner-logo">
-                  <img
-                    src="/meity.jpeg"
-                    alt="Ministry of Electronics and Information Technology, Government of India"
-                  />
-                </div>
-                <p>
-                  Ministry of Electronics and Information Technology
-                  <span>Government of India</span>
-                </p>
-              </div>
-
-              <div className="hero-partner">
-                <div className="hero-partner-logo">
-                  <img src="/springer-logo.jpg" alt="Springer logo" />
-                </div>
-                <p>Springer</p>
-              </div>
-            </div>
-          </section>
         </div>
       </div>
     </div>
 
-    {/* Scroll indicator */}
-    <div className="scroll-indicator" onClick={() => document.querySelector('.conf-date-section')?.scrollIntoView({ behavior: 'smooth' })}>
-      <span className="scroll-text">Scroll</span>
-      <div className="scroll-track"><div className="scroll-fill" /></div>
-    </div>
   </section>
 );
 
@@ -879,7 +830,7 @@ const ImportantDates = () => {
   ];
 
   return (
-    <section className="timeline-section">
+    <section id="important-dates" className="timeline-section">
       <div className="timeline-inner">
         <div className="section-tag centered reveal">Schedule</div>
         <h2 className="section-title reveal">Timeline</h2>
@@ -984,52 +935,182 @@ const BestPaperAwardPage = () => (
   </section>
 );
 
+const speakers = [
+  {
+    name: 'Professor Bimal Kumar Roy',
+    title: 'Indian Statistical Institute Kolkata, India',
+    description: "Prof. Bimal Kumar Roy is a former director of the Indian Statistical Institute. He is a cryptologist from the Cryptology Research Group of the Applied Statistics Unit of ISI, Kolkata. He received a Ph.D. in Combinatorics and Optimization in 1982 from the University of Waterloo Currently, he is working on Combinatorics, and application of Statistics in Cryptology and Design of Experiments. In 2015, Prof. Roy was awarded Padma Shri, India's fourth-highest civilian honour, recognizing his accomplishments and contribution to education. In 2019, Prof. Roy was appointed as the chairperson of the National Statistical Commission, Ministry of Statistics and Programme Implementation, Government of India. ",
+    image: './prof-bimal-kumar-roy.jpg'
+  },
+  {
+    name: 'Professor Ajoy Kumar Ray',
+    title: 'Indian Institute of Technology Kharagpur, India',
+    description: "Prof. Ray has successfully completed twenty research projects and several consultancy projects, sponsored by several agencies like Defence Research & Development Organization, Department of Atomic Energy, Department of Science and Technology, INDAL and so on. He was the Principal Investigator of research projects, sponsored by Intel Corporation during 1997 – 2004. During the course of this research project, he was the co inventor of six US patents jointly with Intel Corporation.",
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Ajoy_Kumar_Ray_-_Kolkata_2015-11-17_5154.JPG/500px-Ajoy_Kumar_Ray_-_Kolkata_2015-11-17_5154.JPG'
+  },
+  {
+    name: 'Dr. Pranab Kumar Das Gupta',
+    title: 'Scientist G, DRDO, India',
+    description: 'Dr. Pranab Kumar Das Gupta is a Computer Scientist, management professional, author, and AI educator with 36+ years of experience. He holds a Ph.D. in Computer Science, with executive training from IIM Ahmedabad, IIM Calcutta, and IIM Lucknow, and has authored 20 books. His work focuses on making AI practical and accessible through research, writing, and training in AI, digital transformation, and AI-enabled management.',
+    image: './pkd.jpeg'
+  },
+  {
+    name: 'Prof. Mao-Hsiu Hsu',
+    title: 'Department of Electro-Optical Engineering, National Formosa University (NFU), Taiwan',
+    description: "Prof. Mao-Hsiu Hsu (徐茂修) is an Associate Professor in the Department of Electro-Optical Engineering at National Formosa University (NFU), Taiwan, where he leads the AI SoC System Laboratory (AISCLab). He also serves in affiliated roles with the Taiwan Academic Cybersecurity Center (TACC) and NFU's Computer Center. He brings extensive joint experience spanning the semiconductor/IC design industry and academia, including leadership and technical roles at FocalTech Electronics (Director/Senior Technical Manager), Foxconn, Primax, Chung-Hwa Telecom, and Motorola. His core research bridges artificial intelligence with hardware and cybersecurity applications, spanning deep learning and image signal processing (DeepFake GAN/Diffusion detection, biometric security, image inpainting), AI hardware and IC design (TinyML MCU design, SoC design, edge AI acceleration, high-speed SerDes/RF circuitry), and cybersecurity and edge computing (decentralized frameworks, DDoS detection, federated learning, blockchain security). He has published over 100 technical papers, holds numerous patents, and contributes actively to top-tier IEEE journals and international computer vision and security conferences.",
+    image: './image.png'
+  },
+  {
+    name: 'Dr. Pradeep Kumar Dabla',
+    title: 'Director Professor & Head, Department of Biochemistry, G.B. Pant Institute of Postgraduate Medical Education & Research (GIPMER), India',
+    description: 'Prof. (Dr.) Pradeep Kumar Dabla is a laboratory physician and academician with over 25 years of experience in laboratory quality management, medical devices, molecular biology, clinical research, and artificial intelligence. He actively contributes to national regulatory and quality bodies, such as National Medical Commission (NMC) and other NABL QCI as Lead & Technical Assessor (ISO 15189:2022, ISO 17043:2023), National Faculty, and expert committee.',
+    image: './prdab.jpg'
+  },
+  {
+    name: 'Dr. Vitawat Sittakul',
+    title: 'Associate Professor, King Mongkut’s University of Technology North Bangkok (KMUTNB), Thailand',
+    description: "Dr. Vitawat Sittakul is an Associate Professor in the Department of Electrical and Electronics Engineering Technology and the Head of the 5G and Beyond Wireless Innovation Center at King Mongkut’s University of Technology North Bangkok (KMUTNB), Thailand.He received his B.Eng. in Telecommunication from Chulalongkorn University (2000), an M.Sc. with distinction in Optical and Communication Systems from Northumbria University (2003), and a Ph.D. from the Department of Electrical and Electronic Engineering at the University of Bristol (2006) as a Thai Government scholar.With over 15 years of combined industrial, governmental, and academic experience, Dr. Sittakul has served as a Measurement Engineer at Fabinet, a Senior RF Engineer at AIS, an RF Metrologist at the National Institute of Metrology (Thailand), and a technical consultant for telecommunication firms such as FPRI and TelcoEconomics. He has delivered more than 6 international keynote addresses and has authored 14 journal articles and 37 conference proceedings. His primary research interests include RF devices, antenna measurement, optical communication, wireless communication, RF-over-fiber, active integrated antennas, IoT smart plugs, wireless sensor networks, and fuzzy logic-controlled solar tracking systems.",
+    image: './thai.jpeg'
+  }
+];
+
+const speakerId = name => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+const QuickLinks = () => (
+  <nav className="home-module" aria-labelledby="quick-links-title">
+    <h2 id="quick-links-title">Quick Links</h2>
+    <div className="quick-links">
+      {[
+        ['Call for Contributions', '/tracks'],
+        ['Important Dates', '/#important-dates'],
+        ['Program Schedule', '/schedule'],
+        ['Registration', '/registration'],
+        ['Camera Ready', '/guidelines#camera-ready'],
+        ['Venue', '/venue'],
+      ].map(([label, to]) => <Link key={to} to={to}>{label}<span aria-hidden="true">→</span></Link>)}
+    </div>
+  </nav>
+);
+
+const venuePhotos = [
+  ['/iiest-bidisha-lake.jpg', 'Bidisha Lake', 'Bidisha_Lake_-_Bengal_Engineering_and_Science_University_-_Sibpur_-_Howrah_2013-06-09_0005.JPG'],
+  ['/iiest-clock-tower.jpg', 'Campus clock tower', 'Clock_Tower_-_Bengal_Engineering_and_Science_University_-_Sibpur_-_Howrah_2013-06-09_0002.JPG'],
+  ['/iiest-madhusudan-bhavan.jpg', 'Madhusudan Bhavan', 'Madhusudan_Bhavan_-_Bengal_Engineering_and_Science_University_-_Sibpur_-_Howrah_2013-06-08_9223.JPG'],
+  [GATE_IMAGE, 'IIEST Shibpur entrance'],
+  ['/iiestarial.png', 'IIEST Shibpur campus'],
+];
+
+const ConferencePartners = () => (
+  <div className="hero-partners">
+    <section className="hero-partner-group" aria-labelledby="technical-sponsor">
+      <h2 id="technical-sponsor" className="hero-partner-heading">
+        Technically Co-Sponsored by
+      </h2>
+
+      <div className="hero-partner-list">
+        <div className="hero-partner">
+          <div className="hero-partner-logo">
+            <img src="/cdac-logo.jpg" alt="C-DAC logo" />
+          </div>
+          <p>C-DAC Kolkata</p>
+        </div>
+      </div>
+    </section>
+
+    <section className="hero-partner-group" aria-labelledby="supported-by">
+      <h2 id="supported-by" className="hero-partner-heading">
+        Supported by
+      </h2>
+
+      <div className="hero-partner-list">
+        <div className="hero-partner">
+          <div className="hero-partner-logo">
+            <img
+              src="/meity.jpeg"
+              alt="Ministry of Electronics and Information Technology, Government of India"
+            />
+          </div>
+          <p>
+            Ministry of Electronics and Information Technology
+            <span>Government of India</span>
+          </p>
+        </div>
+
+        <div className="hero-partner">
+          <div className="hero-partner-logo">
+            <img src="/springer-logo.jpg" alt="Springer logo" />
+          </div>
+          <p>Springer</p>
+        </div>
+      </div>
+    </section>
+  </div>
+);
+
+const VenuePhotos = () => {
+  const [paused, setPaused] = useState(false);
+  return (
+    <section className="home-module" aria-labelledby="venue-photos-title">
+      <div className="module-heading">
+        <h2 id="venue-photos-title">Venue Photos</h2>
+        <button type="button" className="gallery-toggle" onClick={() => setPaused(!paused)}>
+          {paused ? 'Resume scrolling' : 'Pause scrolling'}
+        </button>
+      </div>
+      <div className="photo-window">
+        <div className={`photo-track${paused ? ' paused' : ''}`}>
+          {[false, true].map(copy => (
+            <div key={String(copy)} className="photo-group" aria-hidden={copy || undefined}>
+              {venuePhotos.map(([src, label]) => (
+                <figure key={src}>
+                  <img src={src} alt="" loading="lazy" />
+                  <figcaption>{label}</figcaption>
+                </figure>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const PhotoCredits = () => (
+  <section className="page-section">
+    <h1 className="section-title">Photo credits</h1>
+    <div className="program-panel photo-credits">
+      <p>Campus photographs by Biswarup Ganguly, via Wikimedia Commons, licensed under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
+      <ul>
+        {venuePhotos.filter(([, , source]) => source).map(([, title, source]) => (
+          <li key={source}><a href={`https://commons.wikimedia.org/wiki/File:${source}`}>{title}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+);
+
+const KeynotePreview = () => (
+  <section className="home-module" aria-labelledby="keynote-preview-title">
+    <h2 id="keynote-preview-title">Keynote Speakers</h2>
+    <div className="keynote-preview">
+      {speakers.map(speaker => (
+        <Link key={speaker.name} to={`/keynotes#${speakerId(speaker.name)}`}>
+          <img src={speaker.image} alt="" loading="lazy" />
+          <div><h3>{speaker.name}</h3><p>{speaker.title}</p></div>
+        </Link>
+      ))}
+    </div>
+  </section>
+);
+
 const KeynotesPage = () => {
-  const speakers = [
-    {
-      name: 'Professor Bimal Kumar Roy',
-      title: 'Indian Statistical Institute Kolkata, India',
-      description: "Prof. Bimal Kumar Roy is a former director of the Indian Statistical Institute. He is a cryptologist from the Cryptology Research Group of the Applied Statistics Unit of ISI, Kolkata. He received a Ph.D. in Combinatorics and Optimization in 1982 from the University of Waterloo Currently, he is working on Combinatorics, and application of Statistics in Cryptology and Design of Experiments. In 2015, Prof. Roy was awarded Padma Shri, India's fourth-highest civilian honour, recognizing his accomplishments and contribution to education. In 2019, Prof. Roy was appointed as the chairperson of the National Statistical Commission, Ministry of Statistics and Programme Implementation, Government of India. ",
-      image: './prof-bimal-kumar-roy.jpg'
-    },
-    {
-      name: 'Professor Ajoy Kumar Ray',
-      title: 'Indian Institute of Technology Kharagpur, India',
-      description: "Prof. Ray has successfully completed twenty research projects and several consultancy projects, sponsored by several agencies like Defence Research & Development Organization, Department of Atomic Energy, Department of Science and Technology, INDAL and so on. He was the Principal Investigator of research projects, sponsored by Intel Corporation during 1997 – 2004. During the course of this research project, he was the co inventor of six US patents jointly with Intel Corporation.",
-      image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Ajoy_Kumar_Ray_-_Kolkata_2015-11-17_5154.JPG/500px-Ajoy_Kumar_Ray_-_Kolkata_2015-11-17_5154.JPG'
-    },
-    {
-      name: 'Dr. Pranab Kumar Das Gupta',
-      title: 'Scientist G, DRDO, India',
-      description: 'Dr. Pranab Kumar Das Gupta is a Computer Scientist, management professional, author, and AI educator with 36+ years of experience. He holds a Ph.D. in Computer Science, with executive training from IIM Ahmedabad, IIM Calcutta, and IIM Lucknow, and has authored 20 books. His work focuses on making AI practical and accessible through research, writing, and training in AI, digital transformation, and AI-enabled management.',
-      image: './pkd.jpeg'
-    },
-    {
-      name: 'Prof. Mao-Hsiu Hsu',
-      title: 'Department of Electro-Optical Engineering, National Formosa University (NFU), Taiwan',
-      description: "Prof. Mao-Hsiu Hsu (徐茂修) is an Associate Professor in the Department of Electro-Optical Engineering at National Formosa University (NFU), Taiwan, where he leads the AI SoC System Laboratory (AISCLab). He also serves in affiliated roles with the Taiwan Academic Cybersecurity Center (TACC) and NFU's Computer Center. He brings extensive joint experience spanning the semiconductor/IC design industry and academia, including leadership and technical roles at FocalTech Electronics (Director/Senior Technical Manager), Foxconn, Primax, Chung-Hwa Telecom, and Motorola. His core research bridges artificial intelligence with hardware and cybersecurity applications, spanning deep learning and image signal processing (DeepFake GAN/Diffusion detection, biometric security, image inpainting), AI hardware and IC design (TinyML MCU design, SoC design, edge AI acceleration, high-speed SerDes/RF circuitry), and cybersecurity and edge computing (decentralized frameworks, DDoS detection, federated learning, blockchain security). He has published over 100 technical papers, holds numerous patents, and contributes actively to top-tier IEEE journals and international computer vision and security conferences.",
-      image: './image.png'
-    },
-    {
-      name: 'Dr. Pradeep Kumar Dabla',
-      title: 'Director Professor & Head, Department of Biochemistry, G.B. Pant Institute of Postgraduate Medical Education & Research (GIPMER), India',
-      description: 'Prof. (Dr.) Pradeep Kumar Dabla is a laboratory physician and academician with over 25 years of experience in laboratory quality management, medical devices, molecular biology, clinical research, and artificial intelligence. He actively contributes to national regulatory and quality bodies, such as National Medical Commission (NMC) and other NABL QCI as Lead & Technical Assessor (ISO 15189:2022, ISO 17043:2023), National Faculty, and expert committee.',
-      image: './prdab.jpg'
-    },
-    {
-      name: 'Dr. Vitawat Sittakul',
-      title: 'Associate Professor, King Mongkut’s University of Technology North Bangkok (KMUTNB), Thailand',
-      description: "Dr. Vitawat Sittakul is an Associate Professor in the Department of Electrical and Electronics Engineering Technology and the Head of the 5G and Beyond Wireless Innovation Center at King Mongkut’s University of Technology North Bangkok (KMUTNB), Thailand.He received his B.Eng. in Telecommunication from Chulalongkorn University (2000), an M.Sc. with distinction in Optical and Communication Systems from Northumbria University (2003), and a Ph.D. from the Department of Electrical and Electronic Engineering at the University of Bristol (2006) as a Thai Government scholar.With over 15 years of combined industrial, governmental, and academic experience, Dr. Sittakul has served as a Measurement Engineer at Fabinet, a Senior RF Engineer at AIS, an RF Metrologist at the National Institute of Metrology (Thailand), and a technical consultant for telecommunication firms such as FPRI and TelcoEconomics. He has delivered more than 6 international keynote addresses and has authored 14 journal articles and 37 conference proceedings. His primary research interests include RF devices, antenna measurement, optical communication, wireless communication, RF-over-fiber, active integrated antennas, IoT smart plugs, wireless sensor networks, and fuzzy logic-controlled solar tracking systems.",
-      image: './thai.jpeg'
-    }
-  ];
   return (
     <section className="page-section">
       <div className="section-tag centered reveal">Program</div>
       <h1 className="section-title reveal">Keynotes</h1>
       <div className="speakers-grid">
         {speakers.map((s, i) => (
-          <div key={i} className={`speaker-card reveal reveal-delay-${i + 1}`}>
+          <div id={speakerId(s.name)} key={s.name} className={`speaker-card reveal reveal-delay-${i + 1}`}>
             <div className="speaker-img-wrap"><img src={s.image} alt={s.name} /></div>
             <div className="speaker-info">
               <h3>{s.name}</h3>
@@ -1230,6 +1311,7 @@ const CommitteePage = () => {
    AUTHOR GUIDELINES
 ───────────────────────────────────────────────────── */
 const AuthorGuidelines = () => {
+  const cameraReadyGuideline = 'The authors of accepted papers will have an opportunity to make corrections based on the suggestions of the reviewers. They must submit the final camera-ready versions of their papers within the specified deadline.';
   const guidelines = [
     'Each paper must be original and unpublished work, not submitted for publication elsewhere. Authors are responsible for avoiding any copyright infringement issues. Papers should be written in good English.',
     'Submissions must be anonymous, without author name(s), affiliation(s), acknowledgments, or obvious references in LNNS Format (Word, Latex).',
@@ -1237,7 +1319,7 @@ const AuthorGuidelines = () => {
     'Authors are encouraged to follow the given guidelines when preparing their submissions. The papers must be in PDF format and should be submitted electronically through the CMT platform.',
     'All submitted papers that adhere to the submission guidelines will undergo evaluation. The evaluation criteria include originality, technical and/or research content/depth, correctness, relevance to the conference, contributions, and readability.',
     'Authors are expected to ensure that the similarity index of their submitted paper remains below the threshold of < 12% and < 2% from a single source.',
-    'The authors of accepted papers will have an opportunity to make corrections based on the suggestions of the reviewers. They must submit the final camera-ready versions of their papers within the specified deadline.',
+    cameraReadyGuideline,
     'Kindly note that the permissible page length for manuscript submissions is limited to 12 pages. In the event of exceeding this limit, an additional charge of INR 600 per page or $15 per page will apply. The maximum page count with the surcharge is set at 15 pages.',
     'To explore the topics of interest in detail, please visit the About ICISS Page.',
   ];
@@ -1248,7 +1330,7 @@ const AuthorGuidelines = () => {
       <h1 className="section-title reveal">Author's Guidelines</h1>
       <div className="guidelines-list">
         {guidelines.map((text, i) => (
-          <div key={i} className={`guideline-item reveal reveal-delay-${Math.min(i % 4, 4)}`}>
+          <div key={i} id={text === cameraReadyGuideline ? 'camera-ready' : undefined} className={`guideline-item reveal reveal-delay-${Math.min(i % 4, 4)}`}>
             <div className="guideline-num">{String(i + 1).padStart(2, '0')}</div>
             <p>{text}</p>
           </div>
@@ -1689,6 +1771,7 @@ const Footer = () => (
 
       <div className="footer-bottom">
         © 2027 ICISS — IIEST Shibpur. All rights reserved.
+        <Link to="/photo-credits">Photo credits</Link>
       </div>
     </footer>
   </>
@@ -1709,7 +1792,11 @@ export default function App() {
               <Route path="/" element={
                 <>
                   <GateEntrance><Hero /></GateEntrance>
+                  <QuickLinks />
                   <ConferenceDetails />
+                  <KeynotePreview />
+                  <VenuePhotos />
+                  <ConferencePartners />
                   <VenueSection />
                   <AddressSection />
                   <AboutIIESTSection />
@@ -1727,6 +1814,7 @@ export default function App() {
               <Route path="/guidelines" element={<AuthorGuidelines />} />
               <Route path="/submit-paper" element={<SubmitPaperPage />} />
               <Route path="/registration" element={<RegistrationPage />} />
+              <Route path="/photo-credits" element={<PhotoCredits />} />
               <Route path="/venue" element={<VenuePage />} />
               <Route path="/tourist-destinations" element={<TouristDestinationsPage />} />
             </Routes>

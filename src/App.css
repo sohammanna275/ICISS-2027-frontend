@@ -240,20 +240,13 @@ sup { font-size: 0.6em; vertical-align: super; }
 }
 .hero-eyebrow::before, .hero-eyebrow::after { content: ''; display: block; width: 18px; height: 1px; background: var(--gold); opacity: 0.5; }
 .hero-h1 {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: clamp(2.2rem, 5.5vw, 4.5rem);
-  font-weight: 700;
+  font-weight: 800;
   color: var(--white);
   line-height: 1.1;
   letter-spacing: -0.02em;
   animation: fadeInUp 0.9s 0.1s var(--ease-expo) both;
-}
-.hero-h1 em {
-  font-style: italic;
-  background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 60%, #e8a020 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
 }
 .hero-badge {
   display: inline-flex;
@@ -328,6 +321,17 @@ sup { font-size: 0.6em; vertical-align: super; }
 .btn-primary:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 12px 40px var(--gold-glow); }
 .btn-primary:hover::before { opacity: 1; }
 .btn-primary:active { transform: translateY(0) scale(0.99); }
+
+.hero-register {
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.85rem 2.25rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+  box-shadow: 0 5px 24px var(--gold-glow);
+}
+.hero-register span { font-size: 0.8rem; font-weight: 500; letter-spacing: normal; }
+.hero-register:focus-visible { outline: 3px solid var(--white); outline-offset: 4px; }
 
 .btn-secondary {
   display: inline-flex;
@@ -1466,10 +1470,10 @@ iframe { display: block; }
 
 .hero-partner-heading {
   margin: 0 0 22px;
-  color: #d8bc62;
+  color: var(--white);
   font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 800;
   line-height: 1.5;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1527,15 +1531,6 @@ iframe { display: block; }
   font-size: 12px;
 }
 
-/* Keep the scroll indicator below the added content. */
-.hero-section .scroll-indicator {
-  position: relative;
-  inset: auto;
-  transform: none;
-  width: fit-content;
-  margin: 36px auto 24px;
-}
-
 @media (max-width: 700px) {
   .hero-partners {
     grid-template-columns: 1fr;
@@ -1575,4 +1570,40 @@ iframe { display: block; }
 @media (max-width: 560px) {
   .speaker-card { grid-template-columns: 1fr; }
   .speaker-img-wrap { width: 8rem; margin: 1.25rem 0 0 1.25rem; }
+}
+
+
+.home-module { position: relative; width: min(1120px, calc(100% - 2rem)); margin: clamp(2.5rem, 6vw, 5rem) auto; }
+.home-module h2 { font: 700 clamp(1.7rem, 3vw, 2.4rem)/1.2 var(--font-display); }
+.quick-links, .keynote-preview { display: grid; gap: 0.75rem; margin-top: 1.25rem; }
+.quick-links { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+.quick-links a, .keynote-preview a { display: flex; align-items: center; gap: 0.75rem; padding: 1rem; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--deep-navy); }
+.quick-links a { justify-content: space-between; font-weight: 700; }
+.quick-links a span { color: var(--gold-bright); }
+.quick-links a:hover, .keynote-preview a:hover { border-color: var(--gold); }
+.keynote-preview { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.keynote-preview img { width: 4rem; height: 4.75rem; object-fit: cover; object-position: center top; border-radius: var(--r-sm); }
+.keynote-preview h3 { font-size: 1rem; line-height: 1.25; }
+.keynote-preview p { margin-top: 0.3rem; font-size: 0.82rem; line-height: 1.45; }
+.speaker-card[id], #important-dates, #camera-ready { scroll-margin-top: 10rem; }
+.module-heading { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+.gallery-toggle { font: inherit; font-size: 0.85rem; color: white; background: var(--deep-navy); border: 1px solid var(--border-gold); border-radius: 2rem; padding: 0.5rem 1rem; cursor: pointer; }
+.photo-window { overflow: hidden; border-radius: var(--r-md); }
+.photo-track, .photo-group { display: flex; width: max-content; }
+.photo-track { animation: venue-scroll 65s linear infinite; }
+.photo-track.paused { animation-play-state: paused; }
+.photo-group { gap: 1rem; padding-right: 1rem; }
+.photo-group figure { position: relative; width: clamp(14rem, 31vw, 23rem); aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--r-md); }
+.photo-group img { width: 100%; height: 100%; object-fit: cover; }
+.photo-group img[src="/iiest-clock-tower.jpg"] { object-position: center 24%; }
+.footer-bottom { flex-wrap: wrap; gap: 0.75rem; }
+.footer-bottom a, .photo-credits a { text-decoration: underline; }
+.photo-credits ul { margin: 1rem 0 0 1.25rem; }
+.photo-group figcaption { position: absolute; inset: auto 0 0; padding: 2rem 1rem 1rem; background: linear-gradient(transparent, #040910eb); font-weight: 700; }
+@keyframes venue-scroll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .photo-track { animation: none; width: 100%; }
+  .photo-group { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); padding: 0; }
+  .photo-group figure { width: 100%; }
+  .photo-group[aria-hidden="true"], .gallery-toggle { display: none; }
 }
