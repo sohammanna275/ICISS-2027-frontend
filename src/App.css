@@ -89,11 +89,11 @@ sup { font-size: 0.6em; vertical-align: super; }
 .navbar-links { display: flex; align-items: center; gap: 0.1rem; }
 .nav-link, .nav-btn {
   font-family: var(--font-body);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--white-60);
+  color: var(--white);
   padding: 0.45rem 0.7rem;
   border-radius: var(--r-sm);
   background: none;
@@ -118,9 +118,9 @@ sup { font-size: 0.6em; vertical-align: super; }
 }
 .nav-link:hover::after { transform: scaleX(1); }
 .nav-link:hover, .nav-btn:hover { color: var(--white); }
-.chevron { display: inline-block; transform: rotate(90deg); font-size: 0.8rem; transition: transform 0.25s ease; opacity: 0.4; }
+.chevron { display: inline-block; width: 0.5rem; height: 0.5rem; border: solid var(--gold-bright); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform 0.2s ease; }
 .nav-dropdown-wrap { position: relative; }
-.nav-dropdown-wrap.dd-open .chevron { transform: rotate(-90deg); opacity: 1; }
+.dd-open .chevron, .mobile-program[open] .chevron { transform: translateY(2px) rotate(225deg); }
 .dropdown-panel {
   position: absolute;
   top: calc(100% + 2px);
@@ -1555,4 +1555,22 @@ iframe { display: block; }
   .hero-partner p {
     font-size: 13px;
   }
+}
+.mobile-menu { max-height: calc(100dvh - 130px); overflow-y: auto; }
+.mobile-link { color: var(--white); font-weight: 700; }
+.mobile-program summary { display: flex; align-items: center; gap: 0.6rem; cursor: pointer; }
+.mobile-program > a { margin-left: 1rem; }
+.program-panel { max-width: 48rem; margin: auto; padding: clamp(1.25rem, 4vw, 2rem); border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--white-05); }
+.program-days { margin: 1rem 0 0; }
+.program-days > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--border); }
+.program-days dt { font-weight: 700; color: var(--gold-bright); }
+.program-days dd { margin: 0; }
+.speakers-grid { grid-template-columns: 1fr; }
+.speaker-card { display: grid; grid-template-columns: minmax(8rem, 24%) 1fr; align-items: start; }
+.speaker-img-wrap { height: auto; aspect-ratio: 4 / 5; }
+.speaker-info summary { cursor: pointer; font-weight: 700; }
+.speaker-info details[open] summary { margin-bottom: 0.75rem; }
+@media (max-width: 560px) {
+  .speaker-card { grid-template-columns: 1fr; }
+  .speaker-img-wrap { width: 8rem; margin: 1.25rem 0 0 1.25rem; }
 }

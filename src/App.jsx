@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
 import './App.css';
 
 const REGISTRATION_URL = 'https://script.google.com/macros/s/AKfycbx3zO5sWYuCrEC7cMywHj3QG8q6o4f83GHSBMSaOv-Ph-2FTbDusKqW3_h3pLGUM5DvCw/exec';
@@ -353,6 +353,12 @@ const Countdown = () => {
 /* ─────────────────────────────────────────────────────
    NAVBAR
 ───────────────────────────────────────────────────── */
+const programLinks = [
+  { label: 'Program Schedule', to: '/schedule' },
+  { label: 'Keynotes', to: '/keynotes' },
+  { label: 'Best Paper Award', to: '/best-paper-award' },
+];
+
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -397,9 +403,9 @@ const Navbar = () => {
         onClick={() => toggleDropdown(name)}
         aria-expanded={openDropdown === name}
       >
-        {label} <span className="chevron">›</span>
+        {label} <span className="chevron" aria-hidden="true" />
       </button>
-      <div className="dropdown-panel">
+      <div className="dropdown-panel" hidden={openDropdown !== name}>
         {children}
       </div>
     </div>
@@ -426,7 +432,10 @@ const Navbar = () => {
           </Dropdown>
 
           <Link to="/committee" className="nav-link" onClick={closeAll}>Committee</Link>
-          <Link to="/speakers" className="nav-link" onClick={closeAll}>Speakers</Link>
+
+          <Dropdown name="program" label="Program">
+            {programLinks.map(({ label, to }) => <DropItem key={to} to={to}>{label}</DropItem>)}
+          </Dropdown>
 
           <Dropdown name="papers" label="Call for Papers">
             <DropItem to="/tracks">Contribution Tracks</DropItem>
@@ -467,7 +476,7 @@ const Navbar = () => {
             { label: 'IT Department', href: 'https://www.iiests.ac.in/IIEST/AcaUnitDetails/IT' },
             { label: 'About ICISS', href: '/#about-iciss' },
             { label: 'Committee', to: '/committee' },
-            { label: 'Speakers', to: '/speakers' },
+            { label: 'Program', items: programLinks },
             { label: 'Contribution Tracks', to: '/tracks' },
             { label: 'Author Guidelines', to: '/guidelines' },
             { label: 'Submit Paper', to: '/submit-paper' },
@@ -476,8 +485,13 @@ const Navbar = () => {
             { label: 'Venue', to: '/venue' },
             { label: 'Tourist Destinations', to: '/tourist-destinations' },
             { label: 'Contact Us', to: '/contact' },
-          ].map(({ label, to, href }) =>
-            href ? (
+          ].map(({ label, to, href, items }) =>
+            items ? (
+              <details key={label} className="mobile-program">
+                <summary className="mobile-link">{label} <span className="chevron" aria-hidden="true" /></summary>
+                {items.map(item => <Link key={item.to} to={item.to} className="mobile-link" onClick={closeAll}>{item.label}</Link>)}
+              </details>
+            ) : href ? (
               <a key={label} href={href} target={href.startsWith('http') ? '_blank' : undefined}
                 rel="noreferrer" className="mobile-link" onClick={() => setMobileOpen(false)}>{label}</a>
             ) : (
@@ -941,7 +955,30 @@ const ContactPage = () => (
 /* ─────────────────────────────────────────────────────
    SPEAKERS PAGE
 ───────────────────────────────────────────────────── */
-const SpeakersPage = () => {
+const ProgramSchedulePage = () => (
+  <section className="page-section">
+    <div className="section-tag centered">Program</div>
+    <h1 className="section-title">Program Schedule</h1>
+    <div className="program-panel">
+      <p>Session times and presentation details are awaiting announcement.</p>
+      <dl className="program-days">
+        {['Thursday, 14', 'Friday, 15', 'Saturday, 16'].map((day, index) => (
+          <div key={day}><dt>Day {index + 1}</dt><dd>{day} January 2027</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+);
+
+const BestPaperAwardPage = () => (
+  <section className="page-section">
+    <div className="section-tag centered">Program</div>
+    <h1 className="section-title">Best Paper Award</h1>
+    <p className="program-panel">The ICISS 2027 Best Paper Award details will be announced here.</p>
+  </section>
+);
+
+const KeynotesPage = () => {
   const speakers = [
     {
       name: 'Professor Bimal Kumar Roy',
@@ -982,8 +1019,8 @@ const SpeakersPage = () => {
   ];
   return (
     <section className="page-section">
-      <div className="section-tag centered reveal">Keynotes</div>
-      <h1 className="section-title reveal">Our Speakers</h1>
+      <div className="section-tag centered reveal">Program</div>
+      <h1 className="section-title reveal">Keynotes</h1>
       <div className="speakers-grid">
         {speakers.map((s, i) => (
           <div key={i} className={`speaker-card reveal reveal-delay-${i + 1}`}>
@@ -991,7 +1028,10 @@ const SpeakersPage = () => {
             <div className="speaker-info">
               <h3>{s.name}</h3>
               <p className="speaker-title">{s.title}</p>
-              <p className="speaker-desc">{s.description}</p>
+              <details>
+                <summary>Speaker biography</summary>
+                <p className="speaker-desc">{s.description}</p>
+              </details>
             </div>
           </div>
         ))}
@@ -1606,7 +1646,7 @@ const Footer = () => (
           {[
             { label: 'Home', to: '/' },
             { label: 'Committee', to: '/committee' },
-            { label: 'Speakers', to: '/speakers' },
+            { label: 'Keynotes', to: '/keynotes' },
             { label: 'Schedule', href: '/schedule' },
             { label: 'Registration', to: '/registration' },
           ].map(({ label, to, href }) =>
@@ -1669,7 +1709,10 @@ export default function App() {
               } />
               <Route path="/committee" element={<CommitteePage />} />
               <Route path="/contact" element={<ContactPage />} />
-              <Route path="/speakers" element={<SpeakersPage />} />
+              <Route path="/speakers" element={<Navigate to="/keynotes" replace />} />
+              <Route path="/schedule" element={<ProgramSchedulePage />} />
+              <Route path="/keynotes" element={<KeynotesPage />} />
+              <Route path="/best-paper-award" element={<BestPaperAwardPage />} />
               <Route path="/tracks" element={<ContributionTracksPage />} />
               <Route path="/guidelines" element={<AuthorGuidelines />} />
               <Route path="/submit-paper" element={<SubmitPaperPage />} />
