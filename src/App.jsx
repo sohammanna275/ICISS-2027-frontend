@@ -17,7 +17,7 @@ const gateStyles = `
   .iciss-gate-top { position:absolute; top:max(28px,env(safe-area-inset-top)); left:clamp(22px,5vw,80px); right:clamp(22px,5vw,80px); display:flex; align-items:center; justify-content:space-between; gap:20px; }
   .iciss-gate-brand { display:flex; flex-direction:column; gap:7px; }
   .iciss-gate-brand strong { font-size:20px; letter-spacing:.16em; color:#f0c958; }
-  .iciss-gate-brand span { font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:#e4eaf4; }
+  .iciss-gate-brand span { font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:#fff; }
   .iciss-gate-skip { appearance:none; border:1px solid #ffffff66; border-radius:999px; background:#06122666; color:#fff; padding:12px 20px; cursor:pointer; font:inherit; font-size:12px; }
   .iciss-gate-skip:hover { background:#16345c; border-color:#c9a84c; }
   .iciss-gate-copy { position:absolute; left:clamp(22px,5vw,80px); top:clamp(115px,20vh,210px); max-width:min(700px,85vw); pointer-events:none; }
@@ -25,13 +25,13 @@ const gateStyles = `
   .iciss-gate-kicker::before { content:''; width:32px; height:1px; background:currentColor; }
   .iciss-gate-copy h2 { font-size:clamp(38px,6.6vw,96px); line-height:1.02; font-weight:500; letter-spacing:-.055em; margin:22px 0 18px; color:#fff; text-shadow:0 3px 32px #0008; }
   .iciss-gate-copy h2 em { font-style:normal; color:#f0c958; }
-  .iciss-gate-copy p { font-size:clamp(13px,1.15vw,16px); line-height:1.7; max-width:380px; color:#edf1f7; }
+  .iciss-gate-copy p { font-size:clamp(13px,1.15vw,16px); line-height:1.7; max-width:380px; color:#fff; }
   .iciss-gate-bottom { position:absolute; left:clamp(22px,5vw,80px); right:clamp(22px,5vw,80px); bottom:max(30px,env(safe-area-inset-bottom)); display:flex; align-items:flex-end; justify-content:space-between; gap:24px; }
   .iciss-gate-enter { appearance:none; display:flex; align-items:center; gap:18px; border:0; padding:0; background:none; color:#fff; cursor:pointer; text-align:left; font:inherit; }
   .iciss-gate-enter svg { width:48px; height:48px; padding:14px; box-sizing:border-box; border:1px solid #c9a84c; border-radius:50%; color:#f0c958; }
   .iciss-gate-enter strong { display:block; font-size:14px; font-weight:500; }
-  .iciss-gate-enter small { display:block; font-size:10px; letter-spacing:.12em; text-transform:uppercase; margin-top:7px; color:#d9e2f1; }
-  .iciss-gate-location { text-align:right; font-size:10px; letter-spacing:.12em; line-height:1.9; text-transform:uppercase; color:#e4eaf4; }
+  .iciss-gate-enter small { display:block; font-size:10px; letter-spacing:.12em; text-transform:uppercase; margin-top:7px; color:#fff; }
+  .iciss-gate-location { text-align:right; font-size:10px; letter-spacing:.12em; line-height:1.9; text-transform:uppercase; color:#fff; }
   .iciss-gate-progress { position:absolute; bottom:0; left:0; height:2px; width:100%; transform:scaleX(0); transform-origin:left; background:linear-gradient(90deg,#1d6fe8,#c9a84c); }
   .iciss-gate-scene button:focus-visible { outline:3px solid #f0c958; outline-offset:6px; }
   body[data-iciss-gate='active'] .navbar-header { visibility:hidden; pointer-events:none; }
@@ -353,6 +353,7 @@ const Countdown = () => {
 /* ─────────────────────────────────────────────────────
    NAVBAR
 ───────────────────────────────────────────────────── */
+const linksPlaceholder = 'LinkedIn page coming soon.';
 const programLinks = [
   { label: 'Program Schedule', to: '/schedule' },
   { label: 'Keynotes', to: '/keynotes' },
@@ -452,6 +453,9 @@ const Navbar = () => {
             <DropItem to="/tourist-destinations">Tourist Destinations</DropItem>
           </Dropdown>
 
+          <Dropdown name="links" label="Links">
+            <p className="nav-placeholder">{linksPlaceholder}</p>
+          </Dropdown>
           <Link to="/contact" className="nav-link" onClick={closeAll}>Contact Us</Link>
         </nav>
         <Link to="/" className="navbar-logo-wrap navbar-logo-right" onClick={closeAll}>
@@ -484,12 +488,14 @@ const Navbar = () => {
             { label: 'Registration', to: '/registration' },
             { label: 'Venue', to: '/venue' },
             { label: 'Tourist Destinations', to: '/tourist-destinations' },
+            { label: 'Links', placeholder: linksPlaceholder },
             { label: 'Contact Us', to: '/contact' },
-          ].map(({ label, to, href, items }) =>
-            items ? (
+          ].map(({ label, to, href, items, placeholder }) =>
+            items || placeholder ? (
               <details key={label} className="mobile-program">
                 <summary className="mobile-link">{label} <span className="chevron" aria-hidden="true" /></summary>
-                {items.map(item => <Link key={item.to} to={item.to} className="mobile-link" onClick={closeAll}>{item.label}</Link>)}
+                {placeholder && <p className="nav-placeholder">{placeholder}</p>}
+                {items?.map(item => <Link key={item.to} to={item.to} className="mobile-link" onClick={closeAll}>{item.label}</Link>)}
               </details>
             ) : href ? (
               <a key={label} href={href} target={href.startsWith('http') ? '_blank' : undefined}
@@ -1032,6 +1038,10 @@ const KeynotesPage = () => {
                 <summary>Speaker biography</summary>
                 <p className="speaker-desc">{s.description}</p>
               </details>
+              <details>
+                <summary>Abstract</summary>
+                <p className="speaker-desc">{s.abstract || 'The abstract will be published here when available.'}</p>
+              </details>
             </div>
           </div>
         ))}
@@ -1426,7 +1436,7 @@ const SubmitPaperPage = () => {
             className="btn-primary" style={{ marginTop: '2rem', display: 'inline-flex' }}>
             Submit Your Paper →
           </a>
-          <p style={{ marginTop: '2rem', fontSize: '0.9rem', color: '#555' }}>
+          <p style={{ marginTop: '2rem', fontSize: '0.9rem', color: 'var(--white)' }}>
             The Microsoft CMT service was used for managing the peer-reviewing process for this conference. This service was provided for free by Microsoft and they bore all expenses, including costs for Azure cloud services as well as for software development and support.
           </p>
         </div>
