@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
+import { committeePages } from './committees';
 import './App.css';
 
 const REGISTRATION_URL = 'https://script.google.com/macros/s/AKfycbx3zO5sWYuCrEC7cMywHj3QG8q6o4f83GHSBMSaOv-Ph-2FTbDusKqW3_h3pLGUM5DvCw/exec';
@@ -363,7 +364,7 @@ const programLinks = [
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState(null); // 'about' | 'papers' | 'venue' | null
+  const [openDropdown, setOpenDropdown] = useState(null);
   const navRef = useRef(null);
 
   useEffect(() => {
@@ -417,7 +418,7 @@ const Navbar = () => {
       <div className="navbar-inner">
         <Link to="/" className="navbar-logo-wrap navbar-logo-left" onClick={closeAll}>
           <img
-            src="/iiestlogo.png"
+            src="/iiest-shibpur.jpg"
             alt="IIEST Shibpur Logo"
             className="navbar-logo"
           />
@@ -432,7 +433,9 @@ const Navbar = () => {
             <DropItem href="/#about-iciss">About ICISS</DropItem>
           </Dropdown>
 
-          <Link to="/committee" className="nav-link" onClick={closeAll}>Committee</Link>
+          <Dropdown name="committee" label="Committee">
+            {committeePages.map(({ label, to }) => <DropItem key={to} to={to}>{label}</DropItem>)}
+          </Dropdown>
 
           <Dropdown name="program" label="Program">
             {programLinks.map(({ label, to }) => <DropItem key={to} to={to}>{label}</DropItem>)}
@@ -479,7 +482,7 @@ const Navbar = () => {
             { label: 'About IIEST', href: '/#about-iiest' },
             { label: 'IT Department', href: 'https://www.iiests.ac.in/IIEST/AcaUnitDetails/IT' },
             { label: 'About ICISS', href: '/#about-iciss' },
-            { label: 'Committee', to: '/committee' },
+            { label: 'Committee', items: committeePages },
             { label: 'Program', items: programLinks },
             { label: 'Contribution Tracks', to: '/tracks' },
             { label: 'Author Guidelines', to: '/guidelines' },
@@ -1159,153 +1162,64 @@ const KeynotesPage = () => {
 /* ─────────────────────────────────────────────────────
    COMMITTEE PAGE
 ───────────────────────────────────────────────────── */
-const CommitteePage = () => {
-  const data = [
-    { category: 'Chief Patron', members: [{ name: 'Dr Tejaswini Ananth Kumar', title: 'Chairperson BOG, IIEST, Shibpur, India' }] },
-    { category: 'Patron', members: [{ name: 'Dr. V M S R Murthy', title: 'Director, IIEST, Shibpur, India' }] },
-    { category: 'General Chairs', members: [{ name: 'Santi Prasad Maity', title: 'IIEST, Shibpur, India' }, { name: 'Arindam Biswas', title: 'IIEST, Shibpur, India' }, { name: 'Sourav Kaity', title: 'Defence Research and Development Organisation (DRDO)' }] },
-    { category: 'Organizing Chair', members: [{ name: 'Shyamalendu Kandar', title: 'IIEST, Shibpur, India' }, { name: 'Binanda Sengupta', title: 'IIEST, Shibpur, India' }] },
-    { category: 'Program Chairs', members: [{ name: 'Indrajit Ray', title: 'Colorado State University, USA' }, { name: 'Debasis Giri', title: 'MAKAUT, India' }, { name: 'Shyamalendu Kandar', title: 'IIEST, Shibpur, India' }, { name: 'Xiao-Zhi Gao', title: 'University of Eastern Finland, Finland' }] },
-    { category: 'Publication Chairs', members: [{ name: 'Ruhul Amin', title: 'IIIT Naya Raipur, India' }, { name: 'Sangram Ray', title: 'NIT Sikkim, India' }] },
-    {
-      category: 'International Advisory Committee', members: [
-        { name: 'Rajkumar Buyya', title: 'University of Melbourne, Australia' },
-        { name: 'Vincenzo Puri', title: 'University of Milan, Italy' },
-        { name: 'Youngho Park', title: 'Kyungpook National University, Daegu, South Korea' },
-        { name: 'Hafizur Rahaman', title: 'IIEST, Shibpur, India' },
-        { name: 'Mohammad S. Obaidat', title: 'University of Jordan, Amman, Jordan' },
-        { name: 'Sukumar Nandi', title: 'IIT Guwahati, India' },
-        { name: 'Muhammad Khurram Khan', title: 'King Saud University, Saudi Arabia' },
-        { name: 'D. A. Khan', title: 'NIT Jamshedpur, India' },
-        { name: 'Kim-Kwang Raymond Choo', title: 'University of Texas, USA' },
-        { name: 'Debiao He', title: 'Wuhan University, China' },
-        { name: 'Ashok Kumar Das', title: 'IIIT Hyderabad, India' },
-        { name: 'Chiranjeev Kumar', title: 'IIT(ISM) Dhanbad, India' },
-      ]
-    },
-    { category: 'Website Committee', members: [{ name: 'Indrajit Banerjee', title: 'IIEST, Shibpur, India' }, { name: 'Soham Manna', title: 'IIEST, Shibpur, India' }, { name: 'Subarno Mandal', title: 'IIEST, Shibpur, India' }] },
-    {
-      category: 'Organizing Committee', members: [
-        { name: 'Hafizur Rahaman', title: 'IIEST, Shibpur, India' },
-        { name: ' Sukanta Das', title: 'IIEST, Shibpur, India' },
-        { name: ' Indrajit Banerjee', title: 'IIEST, Shibpur, India' },
-        { name: 'Prasun Ghosal', title: 'IIEST, Shibpur, India' },
-        { name: ' Tuhina Samanta', title: 'IIEST, Shibpur, India' },
-        { name: ' Surajit Kumar Roy', title: 'IIEST, Shibpur, India' },
-        { name: ' Ruchira Naskar', title: 'IIEST, Shibpur, India' },
-        { name: ' Binanda Sengupta', title: 'IIEST, Shibpur, India' },
-        { name: ' Basabdatta Palit', title: 'IIEST, Shibpur, India' },
-        { name: 'Dipanjyoti Paul', title: 'IIEST, Shibpur, India' },
-        { name: 'Kamalika Bhattacharjee', title: 'IIEST, Shibpur, India' },
-        { name: ' Chandan Giri', title: 'IIEST, Shibpur, India' },
-        { name: ' Arindam Biswas', title: 'IIEST, Shibpur, India' },
-        { name: ' Santi Prasad Maity', title: 'IIEST, Shibpur, India' },
-        { name: ' Surajit Ghosh', title: 'IIEST, Shibpur, India' },
-        { name: ' Nirnay Ghosh', title: 'IIEST, Shibpur, India' },
-        { name: ' Malay Kule', title: 'IIEST, Shibpur, India' },
-        { name: ' Samit Biswas', title: 'IIEST, Shibpur, India' },
-      ]
-    },
-    {
-      category: 'Finance Committee', members: [
-        { name: ' Surajit Kumar Roy', title: 'IIEST, Shibpur, India' },
-      ]
-    },
-    { category: 'Event Management Committee', members: [] },
-    {
-      category: 'Technical Program Committee', members: [
-        { name: 'Akber Ali Khan', title: 'IIMT College of Engineering, Greater Noida, India' },
-        { name: 'Alawi A. Al-saggaf', title: 'King Fahd University of Petroleum and Minerals, Saudi Arabia' },
-        { name: 'Aloizio Pereira da Silva', title: 'Commonwealth Cyber Initiative Virginia Tech, USA' },
-        { name: 'Anil Kumar Singh', title: 'Motilal Nehru National Institute of Technology Allahabad, Prayagraj, India' },
-        { name: 'Annappa B', title: 'NIT Karnataka, Surathkal, India' },
-        { name: 'Arijit Karati', title: 'National Sun Yat-sen University, Taiwan' },
-        { name: 'Arindam Biswas', title: 'Kazi Nazrul University, India' },
-        { name: 'Arup Kumar Pal', title: 'IIT Dhanbad, India' },
-        { name: 'Badal Soni', title: 'NIT Silchar, India' },
-        { name: 'Bhupendra Singh', title: 'IIIT, Pune, India' },
-        { name: 'Biswajit R. Bhowmik', title: 'NIT Surathkal, Karnataka, India' },
-        { name: 'Biswapati Jana', title: 'Vidyasagar University, India' },
-        { name: 'Chowdhury Mofizur Rahman', title: 'State University of Bangladesh, Bangladesh' },
-        { name: 'Debashis De', title: 'MAKAUT, India' },
-        { name: 'Debdatta Kandar', title: 'North Eastern Hill University, India' },
-        { name: 'Deepak Ranjan Nayak', title: 'MNIT Jaipur, India' },
-        { name: 'Devesh C Jinwala', title: 'S V National Institute of Technology, Surat, India' },
-        { name: 'Dharavath Ramesh', title: 'IIT Dhanbad, India' },
-        { name: 'Dhiren Patel', title: 'NIT Surat, India' },
-        { name: 'Dushyant Kumar Singh', title: 'MNIT Allahabad, India' },
-        { name: 'Goutham Reddy', title: 'University of Illinois, Springfield, USA' },
-        { name: 'Jaspal Kaur Saini', title: 'IIIT Una, India' },
-        { name: 'K. Himabindu', title: 'NIT Andhra Pradesh, India' },
-        { name: 'Kanu Goel', title: 'Punjab Engineering College, India' },
-        { name: 'Koushlendra Kumar Singh', title: 'NIT Jamshedpur, India' },
-        { name: 'Krishan Berwal', title: 'NIT Kurukshetra, India' },
-        { name: 'Mahendra Pratap Yadav', title: 'IIIT Pune, India' },
-        { name: 'Mithlesh Arya', title: 'Swami Keshvanand Institute of Technology, Jaipur, India' },
-        { name: 'Mueen Uddin', title: 'University of Doha for Science & Technology, Qatar' },
-        { name: 'Petra Wiederhold', title: 'Av. Instituto Politécnico Nacional, Mexico' },
-        { name: 'Pilli Emmanuel Shubhakar', title: 'Malaviya National Institute of Technology, Jaipur, India' },
-        { name: 'Prashant Kumar', title: 'NIT Jalandhar, India' },
-        { name: 'Pravan Kumar C', title: 'IIIT Dharwad, India' },
-        { name: 'Prema Kumar Veerapaneni', title: 'JP Morgan Chase' },
-        { name: 'Rajendra Prasath', title: 'IIIT Chittoor, India' },
-        { name: 'Rituraj Soni', title: 'Engineering College Bikaner, India' },
-        { name: 'Rolando Herrero', title: 'Northeastern University, USA' },
-        { name: 'Sanjit Setua', title: 'Calcutta University, India' },
-        { name: 'Satnam Kaur', title: 'Punjab Engineering College, India' },
-        { name: 'Satyaki Roy', title: 'University of Alabama in Huntsville, USA' },
-        { name: 'Saurav Nanda', title: 'Synopsys, Mountain View, CA, USA' },
-        { name: 'Shashi Gurung', title: 'Govt. Hydro Engineering College, India' },
-        { name: 'Shefali Arora Chouhan', title: 'NIT Jalandhar, India' },
-        { name: 'Sonam Maurya', title: 'IIT Pune, India' },
-        { name: 'Soumya Sen', title: 'Calcutta University, India' },
-        { name: 'Sujit Das', title: 'National Institute of Technology Warangal, India' },
-        { name: 'Tandra Pal', title: 'NIT Durgapur, India' },
-        { name: 'Tso Raylin', title: 'National Chengchi University, Taiwan' },
-        { name: 'Vijay Kumar Chahar', title: 'NIT Jalandhar, India' },
-        { name: 'Vijayan K. Asari', title: 'University of Dayton, USA' },
-        { name: 'Vincenzo Piuri', title: 'University of Milan, Italy' },
-        { name: 'Xiao-Zhi Gao', title: 'University of Eastern Finland, Finland' },
-      ]
-    },
-  ];
+const membersPerPage = 16;
 
-  const nonEmpty = data.filter(g => g.members.length > 0);
-  const empty = data.filter(g => g.members.length === 0);
+const CommitteeGroup = ({ group, pageTitle }) => {
+  const [page, setPage] = useState(0);
+  const section = useRef(null);
+  const { category, members } = group;
+  const pageCount = Math.ceil(members.length / membersPerPage);
+  const start = page * membersPerPage;
+
+  const showPage = index => {
+    setPage(index);
+    section.current.focus({ preventScroll: true });
+    section.current.scrollIntoView({ block: 'start' });
+  };
 
   return (
-    <section className="page-section">
-      <div className="section-tag centered reveal">Team</div>
-      <h1 className="section-title reveal">Conference Committee</h1>
-      <div className="committee-sections">
-        {nonEmpty.map((g, i) => (
-          <div key={i} className="committee-block reveal">
-            <div className="committee-category">{g.category}</div>
-            <div className="committee-members-grid">
-              {g.members.map((m, mi) => (
-                <div key={mi} className="committee-member-card">
-                  <div className="member-avatar">{m.name.split(' ').map(n => n[0]).join('').slice(0, 2)}</div>
-                  <div>
-                    <div className="member-name">{m.name}</div>
-                    <div className="member-title">{m.title}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+    <section ref={section} className="committee-block" aria-label={category} tabIndex={-1}>
+      {category !== pageTitle && <h2 className="committee-category">{category}</h2>}
+      {members.length === 0 && <p>To be announced</p>}
+      <ul className="committee-members-grid">
+        {members.slice(start, start + membersPerPage).map(({ name, title, photo }) => (
+          <li key={name} className="committee-member-card">
+            {photo ? (
+              <img className="member-avatar" src={`/committee/${photo}`} alt="" loading="lazy" />
+            ) : (
+              <span className="member-avatar" aria-hidden="true">
+                {name.split(' ').slice(0, 2).map(part => part[0]).join('')}
+              </span>
+            )}
+            <h3 className="member-name">{name}</h3>
+            <p className="member-title">{title}</p>
+          </li>
         ))}
-        {empty.length > 0 && (
-          <div className="committee-block reveal">
-            <div className="committee-category tba-category">To Be Announced</div>
-            <div className="tba-grid">
-              {empty.map((g, i) => <div key={i} className="tba-badge">{g.category}</div>)}
-            </div>
-          </div>
-        )}
-      </div>
+      </ul>
+      {pageCount > 1 && (
+        <nav className="committee-pagination" aria-label={`${category} pages`}>
+          {Array.from({ length: pageCount }, (_, index) => (
+            <button key={index} type="button" onClick={() => showPage(index)}
+              aria-label={`Page ${index + 1}`} aria-current={page === index ? 'page' : undefined}>
+              {index + 1}
+            </button>
+          ))}
+        </nav>
+      )}
     </section>
   );
 };
+
+const CommitteePage = ({ committee }) => (
+  <section className="page-section committee-page">
+    <h1 className="section-title">{committee.label}</h1>
+    <div className="committee-sections">
+      {committee.groups.map(group => (
+        <CommitteeGroup key={group.category} group={group} pageTitle={committee.label} />
+      ))}
+    </div>
+  </section>
+);
 
 /* ─────────────────────────────────────────────────────
    AUTHOR GUIDELINES
@@ -1737,7 +1651,7 @@ const Footer = () => (
           <div className="footer-nav-title">Navigation</div>
           {[
             { label: 'Home', to: '/' },
-            { label: 'Committee', to: '/committee' },
+            ...committeePages,
             { label: 'Keynotes', to: '/keynotes' },
             { label: 'Schedule', href: '/schedule' },
             { label: 'Registration', to: '/registration' },
@@ -1804,7 +1718,9 @@ export default function App() {
                   <ImportantDates />
                 </>
               } />
-              <Route path="/committee" element={<CommitteePage />} />
+              {committeePages.map(committee => (
+                <Route key={committee.to} path={committee.to} element={<CommitteePage committee={committee} />} />
+              ))}
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/speakers" element={<Navigate to="/keynotes" replace />} />
               <Route path="/schedule" element={<ProgramSchedulePage />} />
