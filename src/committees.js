@@ -109,6 +109,12 @@ export const committeePages = [
       {
         category: 'Event Management Committee',
         members: [
+          { name: 'Prabir Tarafdar', title: 'IIEST Shibpur, India', photo: 'prabir-tarafdar.jpg' },
+          { name: 'Bipul Patra', title: 'IIEST Shibpur, India', photo: 'bipul-patra.jpg' },
+          { name: 'Subham Maity', title: 'IIEST Shibpur, India', photo: 'subham-maity.png' },
+          { name: 'Saunak Das', title: 'IIEST Shibpur, India', photo: 'saunak-das.png' },
+          { name: 'Priya Mukherjee', title: 'IIEST Shibpur, India', photo: 'priya-mukherjee.jpg' },
+          { name: 'Shyamleena Das', title: 'IIEST Shibpur, India', photo: 'shyamleena-das.jpg' },
         ],
       },
     ],

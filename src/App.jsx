@@ -946,10 +946,10 @@ const speakers = [
     image: './prof-bimal-kumar-roy.jpg'
   },
   {
-    name: 'Professor Ajoy Kumar Ray',
-    title: 'Indian Institute of Technology Kharagpur, India',
-    description: "Prof. Ray has successfully completed twenty research projects and several consultancy projects, sponsored by several agencies like Defence Research & Development Organization, Department of Atomic Energy, Department of Science and Technology, INDAL and so on. He was the Principal Investigator of research projects, sponsored by Intel Corporation during 1997 – 2004. During the course of this research project, he was the co inventor of six US patents jointly with Intel Corporation.",
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Ajoy_Kumar_Ray_-_Kolkata_2015-11-17_5154.JPG/500px-Ajoy_Kumar_Ray_-_Kolkata_2015-11-17_5154.JPG'
+    name: 'Prof. (Dr.) Soumya Kanti Ghosh',
+    title: 'IIT Kharagpur',
+    description: 'Prof. (Dr.) Soumya K. Ghosh has an extensive background in remote sensing and GIS, having worked with the Indian Space Research Organization (ISRO). He holds a Ph.D. and M.Tech. from the Indian Institute of Technology (IIT), Kharagpur. Currently, he serves as a Professor at the Department of Computer Science and Engineering, IIT Kharagpur. His research focuses on Spatial Data Science, Spatial Web Services, and Cloud-Fog-Edge Computing, with over 200 research papers in prestigious journals and conferences. Dr. Ghosh is affiliated with IEEE, ACM, and is a fellow of the Royal Geographical Society, U.K. He was honored with the National Geospatial Chair Professorship by the Department of Science and Technology (DST), Government of India, from 2018 to 2023.',
+    image: '/soumya-kanti-ghosh.jpg'
   },
   {
     name: 'Dr. Pranab Kumar Das Gupta',
