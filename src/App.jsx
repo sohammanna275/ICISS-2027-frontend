@@ -961,7 +961,7 @@ const speakers = [
     name: 'Prof. Mao-Hsiu Hsu',
     title: 'Department of Electro-Optical Engineering, National Formosa University (NFU), Taiwan',
     description: "Prof. Mao-Hsiu Hsu (徐茂修) is an Associate Professor in the Department of Electro-Optical Engineering at National Formosa University (NFU), Taiwan, where he leads the AI SoC System Laboratory (AISCLab). He also serves in affiliated roles with the Taiwan Academic Cybersecurity Center (TACC) and NFU's Computer Center. He brings extensive joint experience spanning the semiconductor/IC design industry and academia, including leadership and technical roles at FocalTech Electronics (Director/Senior Technical Manager), Foxconn, Primax, Chung-Hwa Telecom, and Motorola. His core research bridges artificial intelligence with hardware and cybersecurity applications, spanning deep learning and image signal processing (DeepFake GAN/Diffusion detection, biometric security, image inpainting), AI hardware and IC design (TinyML MCU design, SoC design, edge AI acceleration, high-speed SerDes/RF circuitry), and cybersecurity and edge computing (decentralized frameworks, DDoS detection, federated learning, blockchain security). He has published over 100 technical papers, holds numerous patents, and contributes actively to top-tier IEEE journals and international computer vision and security conferences.",
-    image: './image.png'
+    image: './mao-hsiu-hsu.png'
   },
   {
     name: 'Dr. Pradeep Kumar Dabla',
@@ -1013,9 +1013,9 @@ const ConferencePartners = () => (
       <div className="hero-partner-list">
         <div className="hero-partner">
           <div className="hero-partner-logo">
-            <img src="/cdac-logo.jpg" alt="C-DAC logo" />
+            <img src="/csir-logo.jpg" alt="Council of Scientific and Industrial Research (CSIR) logo" />
           </div>
-          <p>C-DAC Kolkata</p>
+          <p>Council of Scientific and Industrial Research</p>
         </div>
       </div>
     </section>

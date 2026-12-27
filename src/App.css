@@ -457,6 +457,10 @@ sup { font-size: 0.6em; vertical-align: super; }
   border: 1px solid var(--border);
   border-radius: var(--r-md);
 }
+.member-avatar[src$="/kunal-roy.png"] {
+  clip-path: circle(25% at 44% 38%);
+  transform: translate(12%, 24%) scale(2);
+}
 .member-avatar {
   width: 6.5rem;
   height: 6.5rem;
