@@ -354,7 +354,7 @@ const Countdown = () => {
 /* ─────────────────────────────────────────────────────
    NAVBAR
 ───────────────────────────────────────────────────── */
-const linksPlaceholder = 'LinkedIn page coming soon.';
+const linkedInUrl = 'https://www.linkedin.com/company/145580669/';
 const programLinks = [
   { label: 'Program Schedule', to: '/schedule' },
   { label: 'Keynotes', to: '/keynotes' },
@@ -453,11 +453,12 @@ const Navbar = () => {
           <Dropdown name="venue" label="Venue">
             <DropItem to="#">Visa Information</DropItem>
             <DropItem to="/venue">Venue</DropItem>
+            <DropItem to="/nearby-hotels">Nearby Hotels</DropItem>
             <DropItem to="/tourist-destinations">Tourist Destinations</DropItem>
           </Dropdown>
 
           <Dropdown name="links" label="Links">
-            <p className="nav-placeholder">{linksPlaceholder}</p>
+            <DropItem href={linkedInUrl}>LinkedIn</DropItem>
           </Dropdown>
           <Link to="/contact" className="nav-link" onClick={closeAll}>Contact Us</Link>
         </nav>
@@ -490,15 +491,20 @@ const Navbar = () => {
             { label: 'Schedule', href: '/schedule' },
             { label: 'Registration', to: '/registration' },
             { label: 'Venue', to: '/venue' },
+            { label: 'Nearby Hotels', to: '/nearby-hotels' },
             { label: 'Tourist Destinations', to: '/tourist-destinations' },
-            { label: 'Links', placeholder: linksPlaceholder },
+            { label: 'Links', items: [{ label: 'LinkedIn', href: linkedInUrl }] },
             { label: 'Contact Us', to: '/contact' },
           ].map(({ label, to, href, items, placeholder }) =>
             items || placeholder ? (
               <details key={label} className="mobile-program">
                 <summary className="mobile-link">{label} <span className="chevron" aria-hidden="true" /></summary>
                 {placeholder && <p className="nav-placeholder">{placeholder}</p>}
-                {items?.map(item => <Link key={item.to} to={item.to} className="mobile-link" onClick={closeAll}>{item.label}</Link>)}
+                {items?.map(item => item.href ? (
+                  <a key={item.href} href={item.href} target="_blank" rel="noreferrer" className="mobile-link" onClick={closeAll}>{item.label}</a>
+                ) : (
+                  <Link key={item.to} to={item.to} className="mobile-link" onClick={closeAll}>{item.label}</Link>
+                ))}
               </details>
             ) : href ? (
               <a key={label} href={href} target={href.startsWith('http') ? '_blank' : undefined}
@@ -919,6 +925,9 @@ const ProgramSchedulePage = () => (
   <section className="page-section">
     <div className="section-tag centered">Program</div>
     <h1 className="section-title">Program Schedule</h1>
+    <div className="quick-links">
+      <a href="/ICISS_2027_PPT_Format.pptx" download>Download PPT Format <span aria-hidden="true">↓</span></a>
+    </div>
     <div className="program-panel">
       <p>Session times and presentation details are awaiting announcement.</p>
       <dl className="program-days">
@@ -989,8 +998,11 @@ const QuickLinks = () => (
         ['Program Schedule', '/schedule'],
         ['Registration', '/registration'],
         ['Camera Ready', '/guidelines#camera-ready'],
+        ['PPT Format', '/ICISS_2027_PPT_Format.pptx'],
         ['Venue', '/venue'],
-      ].map(([label, to]) => <Link key={to} to={to}>{label}<span aria-hidden="true">→</span></Link>)}
+      ].map(([label, to]) => to.endsWith('.pptx')
+        ? <a key={to} href={to} download>{label}<span aria-hidden="true">↓</span></a>
+        : <Link key={to} to={to}>{label}<span aria-hidden="true">→</span></Link>)}
     </div>
   </nav>
 );
@@ -1595,6 +1607,37 @@ const VenuePage = () => {
 /* ─────────────────────────────────────────────────────
    TOURIST DESTINATIONS
 ───────────────────────────────────────────────────── */
+const nearbyHotels = [
+  { name: 'Hotel AI', address: '43/1, Naskar Para Lane, Shalimar, Howrah, West Bengal 711103', distance: '800 m' },
+  { name: 'Narayana Hotel', address: '98, Laxmi Narayan Tala Road, Shibpur, Howrah, West Bengal 711103', distance: '800 m', photo: 'narayana.jpg' },
+  { name: 'Hotel SP', address: '14/1, College Road, Shalimar, Howrah, West Bengal 711103', distance: '650 m', photo: 'sp.jpg' },
+  { name: 'Hotel Ananya Grand', address: 'Near Shalimar Railway Station, Shalimar, Howrah, West Bengal 711103', distance: '1 km', photo: 'ananya.jpg' },
+  { name: 'Hotel Shalimar', address: '382, Circular Road, near Shalimar Railway Station, Shibpur, Howrah 711103', distance: '1.2 km', photo: 'shalimar.jpg' },
+];
+
+const NearbyHotelsPage = () => (
+  <section className="page-section">
+    <div className="section-tag centered">Venue</div>
+    <h1 className="section-title">Nearby Hotels</h1>
+    <p className="hotel-intro">Accommodation options near IIEST Shibpur. Distances are approximate.</p>
+    <div className="hotel-grid">
+      {nearbyHotels.map(hotel => (
+        <article className="hotel-card" key={hotel.name}>
+          {hotel.photo
+            ? <img src={`/hotels/${hotel.photo}`} alt={`${hotel.name} property`} loading="lazy" />
+            : <div className="hotel-photo-placeholder">Photo unavailable</div>}
+          <div className="hotel-details">
+            <h2>{hotel.name}</h2>
+            <p>{hotel.address}</p>
+            <p className="hotel-distance">{hotel.distance} from IIEST Shibpur</p>
+            <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(hotel.name + ' ' + hotel.address)}`} target="_blank" rel="noreferrer">View on Google Maps ↗</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+);
+
 const TouristDestinationsPage = () => {
   const destinations = [
     { name: 'Victoria Memorial', description: 'The Victoria Memorial is a large marble building in Kolkata, West Bengal, India. It is dedicated to the memory of Queen Victoria and is now a museum and tourist destination. It is known for its stunning architecture and beautiful gardens.', image: 'https://upload.wikimedia.org/wikipedia/commons/7/77/Victoria-Memorial-Kolkata-India.jpg' },
@@ -1732,6 +1775,7 @@ export default function App() {
               <Route path="/registration" element={<RegistrationPage />} />
               <Route path="/photo-credits" element={<PhotoCredits />} />
               <Route path="/venue" element={<VenuePage />} />
+              <Route path="/nearby-hotels" element={<NearbyHotelsPage />} />
               <Route path="/tourist-destinations" element={<TouristDestinationsPage />} />
             </Routes>
           </main>
