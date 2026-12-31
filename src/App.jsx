@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
 import { committeePages } from './committees';
+import ProgramSchedulePage from './ProgramSchedulePage';
 import './App.css';
 
 const REGISTRATION_URL = 'https://script.google.com/macros/s/AKfycbx3zO5sWYuCrEC7cMywHj3QG8q6o4f83GHSBMSaOv-Ph-2FTbDusKqW3_h3pLGUM5DvCw/exec';
@@ -921,24 +922,6 @@ const ContactPage = () => (
 /* ─────────────────────────────────────────────────────
    SPEAKERS PAGE
 ───────────────────────────────────────────────────── */
-const ProgramSchedulePage = () => (
-  <section className="page-section">
-    <div className="section-tag centered">Program</div>
-    <h1 className="section-title">Program Schedule</h1>
-    <div className="quick-links">
-      <a href="/ICISS_2027_PPT_Format.pptx" download>Download PPT Format <span aria-hidden="true">↓</span></a>
-    </div>
-    <div className="program-panel">
-      <p>Session times and presentation details are awaiting announcement.</p>
-      <dl className="program-days">
-        {['Thursday, 14', 'Friday, 15', 'Saturday, 16'].map((day, index) => (
-          <div key={day}><dt>Day {index + 1}</dt><dd>{day} January 2027</dd></div>
-        ))}
-      </dl>
-    </div>
-  </section>
-);
-
 const BestPaperAwardPage = () => (
   <section className="page-section">
     <div className="section-tag centered">Program</div>
