@@ -1909,7 +1909,7 @@ const scheduleDays = [
             "type": "presentation"
           },
           {
-            "text": "12:00–12:15  |  263\nIn-person",
+            "text": "12:00–12:15  |  263\nOnline",
             "col": 8,
             "colSpan": 1,
             "rowSpan": 1,
@@ -2140,7 +2140,7 @@ const ProgramSchedulePage = () => {
       <div className="section-tag centered">Program</div>
       <h1 className="section-title">Program Schedule</h1>
 
-      <div className="quick-links program-schedule-downloads">
+      {/* <div className="quick-links program-schedule-downloads">
         <a href="/ICISS_2027_PPT_Format.pptx" download>
           Download PPT Format <span aria-hidden="true">↓</span>
         </a>
@@ -2152,6 +2152,24 @@ const ProgramSchedulePage = () => {
         >
           <span aria-hidden="true">↓</span> Download Program Schedule
           <span className="program-schedule-download-ext">.xlsx</span>
+        </a>
+      </div> */}
+
+      <div className="program-actions">
+        <a
+          href="/ICISS_2027_PPT_Format.pptx"
+          className="program-action"
+          download
+        >
+          ↓ Download PPT Format
+        </a>
+
+        <a
+          href="https://docs.google.com/spreadsheets/d/1RX-iuSfBPjaFveE4Xh6Xm7dohBE7K_cRBSX6hl63WWk/edit?gid=1042439475#gid=1042439475"
+          className="program-action program-action--gold"
+          download="ICISS_2027_Programme_schedule.xlsx"
+        >
+          ↓ Download Program Schedule
         </a>
       </div>
 
