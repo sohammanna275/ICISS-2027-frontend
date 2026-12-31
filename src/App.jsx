@@ -1677,10 +1677,10 @@ const TouristDestinationsPage = () => {
 ───────────────────────────────────────────────────── */
 const Footer = () => (
   <>
-    <div className="footer-cta-banner">
+    {/* <div className="footer-cta-banner">
       <p>Have questions about ICISS 2027?</p>
       <Link to="/contact" className="btn-primary">Contact Us →</Link>
-    </div>
+    </div> */}
 
     <footer className="main-footer">
       <div className="footer-inner">
