@@ -32,6 +32,11 @@ export const committeePages = [
             title: 'IIEST Shibpur, India',
             photo: 'shyamalendu-kandar.jpg'
           },
+        ]
+      },
+      {
+        category: 'Co-Organizing Chairs',
+        members: [
           {
             name: 'Binanda Sengupta',
             role: 'Co-Organizing Chair',
