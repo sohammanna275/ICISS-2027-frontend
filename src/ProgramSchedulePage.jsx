@@ -2144,6 +2144,15 @@ const ProgramSchedulePage = () => {
         <a href="/ICISS_2027_PPT_Format.pptx" download>
           Download PPT Format <span aria-hidden="true">↓</span>
         </a>
+        <a
+          className="program-schedule-download-btn"
+          href="/ICISS_2027_Programme_schedule.xlsx"
+          download="ICISS_2027_Programme_schedule.xlsx"
+          aria-label="Download the full ICISS 2027 program schedule as an Excel workbook"
+        >
+          <span aria-hidden="true">↓</span> Download Program Schedule
+          <span className="program-schedule-download-ext">.xlsx</span>
+        </a>
       </div>
 
       <nav className="program-day-nav" aria-label="Choose programme day" role="tablist">
