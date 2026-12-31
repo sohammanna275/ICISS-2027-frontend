@@ -6,39 +6,46 @@ export const committeePages = [
       {
         category: 'Chief Patron',
         members: [
-          { name: 'Dr Tejaswini Ananth Kumar', title: 'Chairperson BOG, IIEST, Shibpur, India', photo: 'tejaswini-ananth-kumar.jpg' },
+          { name: 'Dr Tejaswini Ananth Kumar', title: 'Chairperson BOG, IIEST Shibpur, India', photo: 'tejaswini-ananth-kumar.jpg' },
         ],
       },
       {
         category: 'Patron',
         members: [
-          { name: 'Dr. V M S R Murthy', title: 'Director, IIEST, Shibpur, India', photo: 'v-m-s-r-murthy.jpg' },
+          { name: 'Dr. V M S R Murthy', title: 'Director, IIEST Shibpur, India', photo: 'v-m-s-r-murthy.jpg' },
         ],
       },
       {
         category: 'General Chairs',
         members: [
-          { name: 'Santi Prasad Maity', title: 'IIEST, Shibpur, India', photo: 'santi-prasad-maity.jpg' },
-          { name: 'Arindam Biswas', title: 'IIEST, Shibpur, India', photo: 'arindam-biswas.jpg' },
+          { name: 'Santi Prasad Maity', title: 'IIEST Shibpur, India', photo: 'santi-prasad-maity.jpg' },
+          { name: 'Arindam Biswas', title: 'IIEST Shibpur, India', photo: 'arindam-biswas.jpg' },
           { name: 'Sourav Kaity', title: 'Defence Research and Development Organisation (DRDO)' },
         ],
       },
       {
-        category: 'Organizing Chair',
+        category: 'Organizing Chairs',
         members: [
-          { name: 'Shyamalendu Kandar', title: 'IIEST, Shibpur, India', photo: 'shyamalendu-kandar.jpg' }
-        ],
-        category: 'Co-Organizing Chair',
-         members: [
-          { name: 'Binanda Sengupta', title: 'IIEST, Shibpur, India', photo: 'binanda-sengupta.jpg' }
-        ],
+          {
+            name: 'Shyamalendu Kandar',
+            role: 'Organizing Chair',
+            title: 'IIEST Shibpur, India',
+            photo: 'shyamalendu-kandar.jpg'
+          },
+          {
+            name: 'Binanda Sengupta',
+            role: 'Co-Organizing Chair',
+            title: 'IIEST Shibpur, India',
+            photo: 'binanda-sengupta.jpg'
+          }
+        ]
       },
       {
         category: 'Program Chairs',
         members: [
           { name: 'Indrajit Ray', title: 'Colorado State University, USA', photo: 'indrajit-ray.jpg' },
           { name: 'Debasis Giri', title: 'MAKAUT, India', photo: 'debasis-giri.jpg' },
-          { name: 'Shyamalendu Kandar', title: 'IIEST, Shibpur, India', photo: 'shyamalendu-kandar.jpg' },
+          { name: 'Shyamalendu Kandar', title: 'IIEST Shibpur, India', photo: 'shyamalendu-kandar.jpg' },
           { name: 'Xiao-Zhi Gao', title: 'University of Eastern Finland, Finland', photo: 'xiao-zhi-gao.jpg' },
         ],
       },
