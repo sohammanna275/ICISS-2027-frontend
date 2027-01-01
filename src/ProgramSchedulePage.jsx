@@ -749,7 +749,7 @@ const scheduleDays = [
             "type": "presentation"
           },
           {
-            "text": "17:15–17:30  |  291\nIn-person",
+            "text": "17:15–17:30  |  291\nOnline",
             "col": 8,
             "colSpan": 1,
             "rowSpan": 1,
